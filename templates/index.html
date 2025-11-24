@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ArgoCD Demo</title>
+</head>
+<body style="font-family: Arial; padding: 40px;">
+    <h2>Click the button 👇</h2>
+    <button onclick="callAPI()">Click Me</button>
+
+    <h3 id="output"></h3>
+
+    <script>
+        function callAPI() {
+            fetch("/api/message")
+                .then(res => res.json())
+                .then(data => {
+                    document.getElementById("output").innerText = data.message;
+                });
+        }
+    </script>
+</body>
+</html>
